@@ -1,0 +1,24 @@
+[project]
+name = "guitar-tab"
+version = "0.1.0"
+description = "Turn a video or recording of single-note guitar playing into ASCII tab"
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "basic-pitch[onnx]>=0.4.0",
+    "numpy<2",
+    "pyside6>=6.12.1",
+    "setuptools<81",
+]
+
+[project.scripts]
+tab = "guitar_tab.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
